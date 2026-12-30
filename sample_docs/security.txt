@@ -1,0 +1,3 @@
+Document Security Policy
+
+Internal documentation is confidential. Access requires membership in the docs-readers group, approved by the team lead. Service tokens expire after 60 minutes. Audit logs are retained for 90 days.
