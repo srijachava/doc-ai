@@ -1,0 +1,54 @@
+name: ai-document-intelligence
+services:
+  chroma:
+    image: chromadb/chroma:1.5.9
+    volumes: ["chroma_data:/data"]
+  ollama:
+    image: ollama/ollama:0.40.24
+    volumes: ["ollama_data:/root/.ollama"]
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+  models:
+    image: ollama/ollama:0.40.24
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      ANSWER_MODEL: ${DOCINTEL_GENERATION_MODEL:-qwen3:8b}
+      JUDGE_MODEL: ${DOCINTEL_VERIFICATION_MODEL:-qwen3:8b}
+    entrypoint: /bin/sh
+    command: ["-c", "until ollama list >/dev/null 2>&1; do sleep 2; done; ollama pull nomic-embed-text && ollama pull \"$${ANSWER_MODEL}\" && if [ \"$${JUDGE_MODEL}\" != \"$${ANSWER_MODEL}\" ]; then ollama pull \"$${JUDGE_MODEL}\"; fi"]
+    depends_on: [ollama]
+  api:
+    build: .
+    ports: ["127.0.0.1:8100:8000"]
+    environment:
+      DOCINTEL_DATA_DIR: /data
+      DOCINTEL_BENCHMARK_REPORT: /data/runtime/question-benchmark.json
+      DOCINTEL_CHROMA_HOST: chroma
+      DOCINTEL_OLLAMA_URL: http://ollama:11434
+      DOCINTEL_GENERATION_MODEL: ${DOCINTEL_GENERATION_MODEL:-qwen3:8b}
+      DOCINTEL_VERIFICATION_MODEL: ${DOCINTEL_VERIFICATION_MODEL:-qwen3:8b}
+      DOCINTEL_CONTEXT_WINDOW: ${DOCINTEL_CONTEXT_WINDOW:-8192}
+      DOCINTEL_NAVIGATOR_BASE_URL: ${DOCINTEL_NAVIGATOR_BASE_URL:-https://api.navigator.ai.ufl.edu/v1}
+      DOCINTEL_NAVIGATOR_DEFAULT_MODEL: ${DOCINTEL_NAVIGATOR_DEFAULT_MODEL:-gpt-oss-20b}
+      NAVIGATOR_TOOLKIT_API_KEY: ${NAVIGATOR_TOOLKIT_API_KEY:-}
+      DOCINTEL_NAVIGATOR_KEY_FILE: ${DOCINTEL_NAVIGATOR_CONTAINER_KEY_FILE:-}
+    volumes: ["corpus_data:/data", "model_cache:/home/docintel/.cache"]
+    depends_on:
+      chroma:
+        condition: service_started
+      models:
+        condition: service_completed_successfully
+    restart: on-failure
+  seed:
+    build: .
+    command: ["python", "scripts/seed.py"]
+    environment:
+      DOCINTEL_API_URL: http://api:8000
+    depends_on: [api]
+    profiles: ["seed"]
+volumes:
+  chroma_data:
+  ollama_data:
+  corpus_data:
+  model_cache:

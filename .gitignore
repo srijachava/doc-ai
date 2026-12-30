@@ -1,0 +1,17 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+data/
+build/
+dist/
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+supabase/.temp/
+supabase/.branches/
+.DS_Store
