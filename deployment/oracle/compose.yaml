@@ -18,6 +18,8 @@ services:
     build:
       context: ../..
       dockerfile: Dockerfile
+      args:
+        DOCINTEL_CPU_ONLY: "true"
     environment:
       DOCINTEL_AUTH_MODE: supabase
       DOCINTEL_SUPABASE_URL: https://guopgvsniqktdavzdemp.supabase.co
