@@ -1,8 +1,26 @@
 # DOC.ai — AI-Powered Document Intelligence System
 
-A standalone implementation of the résumé project using FastAPI, Nomic embeddings, ChromaDB, BM25, LangChain, and Docker. All code and data belong to this directory. The API uses port **8100**; local Ollama uses **18134**. Docker services, networks, and named volumes use the `ai-document-intelligence` project namespace.
+A full-stack **Retrieval-Augmented Generation (RAG)** web app for searching, summarizing, and verifying answers across your documents—with **hybrid search** (ChromaDB + BM25 + Reciprocal Rank Fusion), **cross-encoder reranking**, **streamed inline citations**, **claim-level verification**, **three confidence dimensions**, and an embedded **local PDF.js viewer** with highlighted source excerpts.
 
-## Implemented résumé features
+Built with **FastAPI**, **Nomic embeddings** (`nomic-embed-text` via Ollama), **ChromaDB**, **BM25**, **LangChain**, **Docker**, and optional **Supabase Auth + private Storage** for multi-user hosting. All code and data belong to this directory. The API uses port **8100**; local Ollama uses **18134**. Docker services, networks, and named volumes use the `ai-document-intelligence` project namespace.
+
+## Screenshots
+
+### Overview — Dark & Light Mode
+![DOC.ai Overview dashboard in dark mode](docs/screenshots/overview-dark.png)
+
+![DOC.ai Overview dashboard in light mode](docs/screenshots/overview-light.png)
+
+### Grounded Answer with Citations & Verification
+![Grounded answer on operations.md showing inline citations, verification status banner, and confidence scores](docs/screenshots/grounded-answer.png)
+
+### Document Library
+![Document library with search, format filter, chunking strategies, and passage counts](docs/screenshots/library.png)
+
+### Upload & Configurable Chunking
+![Add documents modal with drag-and-drop upload queue and chunking strategy settings](docs/screenshots/upload-modal.png)
+
+## Implemented features
 
 | Requirement | Implementation |
 | --- | --- |
