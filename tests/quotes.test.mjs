@@ -21,3 +21,20 @@ test('unverified graph value mappings are withheld from the explanation',async()
  assert.deepEqual(reviewedFigureAnswer(result),{text:'Figure 3 compares the models [1].',withheld:1});
  assert.equal(reviewedFigureAnswer({answer:'Regular answer',verification:[]}).text,'Regular answer');
 });
+
+test('inline answer formatter renders bold, code, and citations without interpreting HTML',async()=>{
+ const {parseInlineAnswer}=await import('../app/web/quotes.js');
+ assert.deepEqual(parseInlineAnswer('Use **Retry-After [1]** and `Retry-After: 30` <script>x</script> [2].'),[
+  {type:'text',text:'Use '},
+  {type:'strong',tokens:[{type:'text',text:'Retry-After '},{type:'citation',number:1,raw:'[1]'}]},
+  {type:'text',text:' and '},
+  {type:'code',text:'Retry-After: 30'},
+  {type:'text',text:' <script>x</script> '},
+  {type:'citation',number:2,raw:'[2]'},
+  {type:'text',text:'.'},
+ ]);
+ assert.deepEqual(parseInlineAnswer('`code with [1]` and unmatched **bold'),[
+  {type:'code',text:'code with [1]'},
+  {type:'text',text:' and unmatched **bold'},
+ ]);
+});

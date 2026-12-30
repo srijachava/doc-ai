@@ -1,4 +1,4 @@
-export {displayQuotes,reviewedFigureAnswer} from './quotes.js?v=doc-ai-cloud-v1';
+export {displayQuotes,reviewedFigureAnswer,parseInlineAnswer} from './quotes.js?v=doc-ai-cloud-v2';
 // Parse UTF-8 SSE across arbitrary network boundaries; never accept an unfinished answer.
 export async function consumeAnswerStream(response, onEvent) {
   if (!response.ok) throw new Error(`Question request failed (${response.status}).`);

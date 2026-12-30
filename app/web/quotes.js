@@ -22,3 +22,31 @@ export function reviewedFigureAnswer(result){
   const included=[...claims].filter(([,checks])=>checks.length&&checks.every(Boolean));
   return {text:included.map(([claim])=>claim).join('\n\n')||'No graph statements passed verification. Inspect the quoted source and original page.',withheld:claims.size-included.length};
 }
+
+function parseCitationsOnly(text){
+  const tokens=[], pattern=/\[(\d+)\]/g;
+  let offset=0;
+  for(const match of text.matchAll(pattern)){
+    if(match.index>offset)tokens.push({type:'text',text:text.slice(offset,match.index)});
+    tokens.push({type:'citation',number:Number(match[1]),raw:match[0]});
+    offset=match.index+match[0].length;
+  }
+  if(offset<text.length)tokens.push({type:'text',text:text.slice(offset)});
+  return tokens;
+}
+
+// Tokenize inline **bold**, `code`, and [n] citations without ever interpreting HTML.
+export function parseInlineAnswer(text){
+  const value=String(text??''), tokens=[];
+  const pattern=/`([^`\n]+)`|\*\*([^*\n]+(?:\*(?!\*)[^*\n]*)*)\*\*|\[(\d+)\]/g;
+  let offset=0;
+  for(const match of value.matchAll(pattern)){
+    if(match.index>offset)tokens.push({type:'text',text:value.slice(offset,match.index)});
+    if(match[1]!==undefined)tokens.push({type:'code',text:match[1]});
+    else if(match[2]!==undefined)tokens.push({type:'strong',tokens:parseCitationsOnly(match[2])});
+    else tokens.push({type:'citation',number:Number(match[3]),raw:match[0]});
+    offset=match.index+match[0].length;
+  }
+  if(offset<value.length)tokens.push({type:'text',text:value.slice(offset)});
+  return tokens;
+}
