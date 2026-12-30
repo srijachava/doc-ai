@@ -1,0 +1,14 @@
+{
+  "project_name": "DOC.ai",
+  "project_ref": "guopgvsniqktdavzdemp",
+  "organization_id": "clyrmcvxujgrqorgjyqx",
+  "region": "us-east-1",
+  "api_url": "https://guopgvsniqktdavzdemp.supabase.co",
+  "dashboard_url": "https://supabase.com/dashboard/project/guopgvsniqktdavzdemp",
+  "organization_plan": "free",
+  "creation_quote_monthly_amount": 0,
+  "application_deployed": false,
+  "authentication_implemented": true,
+  "private_storage_configured": true,
+  "schema_migration": "20261230022652_docai_private_documents"
+}

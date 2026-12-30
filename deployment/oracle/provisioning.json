@@ -1,0 +1,60 @@
+{
+  "region": "us-ashburn-1",
+  "account_plan_observed": "Free Trial, limited to Always Free resources after trial",
+  "vcn": {
+    "name": "docai-vcn",
+    "ocid": "ocid1.vcn.oc1.iad.amaaaaaaeymmxryajkzcgjzw424rihgopm4dnmyr3t4w4hni7eggxgu7lf2q",
+    "cidr": "10.42.0.0/16",
+    "status": "Available"
+  },
+  "subnet": {
+    "name": "docai-public",
+    "ocid": "ocid1.subnet.oc1.iad.aaaaaaaaecfngkom3gsag4xr75hojj6ro7e4vu2xsvihxjndmvwcjbehgp6q",
+    "cidr": "10.42.1.0/24",
+    "status": "Available",
+    "access": "Public (Regional)"
+  },
+  "internet_gateway": {
+    "name": "docai-igw",
+    "status": "Available"
+  },
+  "default_route": {
+    "destination": "0.0.0.0/0",
+    "target": "docai-igw"
+  },
+  "free_storage_observed_gb": {
+    "total": 200,
+    "used": 50,
+    "available_before_vm": 150
+  },
+  "a1_regional_usage_observed": {
+    "ocpus": 0,
+    "memory_gb": 0
+  },
+  "ingress_rules_added": [
+    "TCP 80 from 0.0.0.0/0 (DOC.ai HTTP and ACME TLS)",
+    "TCP 443 from 0.0.0.0/0 (DOC.ai HTTPS)",
+    "UDP 443 from 0.0.0.0/0 (DOC.ai HTTP/3)"
+  ],
+  "vm_draft": {
+    "name": "doc-ai-backend",
+    "shape": "VM.Standard.A1.Flex",
+    "always_free_eligible_label": true,
+    "ocpus": 2,
+    "memory_gb": 12,
+    "image": "Canonical Ubuntu 24.04 Minimal aarch64",
+    "availability_domain": "AD-3",
+    "boot_volume_gb": 50,
+    "boot_volume_vpu": 10,
+    "public_ipv4": true,
+    "created": false,
+    "ssh_key_pending_user": false,
+    "ssh_public_key_path": "~/.ssh/docai_oracle_ed25519.pub",
+    "capacity_check": "Out of capacity for VM.Standard.A1.Flex across AD-1, AD-2, and AD-3 for both 2 OCPU/12 GB and 1 OCPU/6 GB on 2026-12-29."
+  },
+  "estimate": {
+    "boot_volume_monthly_usd": 2.12,
+    "note": "Oracle estimate says tier pricing is not reflected. Regional free storage quota shows 150 GB available before this 50 GB VM disk."
+  },
+  "application_deployed": false
+}

@@ -1,0 +1,67 @@
+name: docai-cloud
+services:
+  ollama:
+    image: ollama/ollama:0.40.24
+    volumes: ["ollama_models:/root/.ollama"]
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    restart: unless-stopped
+  embeddings:
+    image: ollama/ollama:0.40.24
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: /bin/sh
+    command: ["-c", "until ollama list >/dev/null 2>&1; do sleep 2; done; ollama pull nomic-embed-text"]
+    depends_on: [ollama]
+  api:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    environment:
+      DOCINTEL_AUTH_MODE: supabase
+      DOCINTEL_SUPABASE_URL: https://guopgvsniqktdavzdemp.supabase.co
+      DOCINTEL_SUPABASE_PUBLISHABLE_KEY: ${DOCINTEL_SUPABASE_PUBLISHABLE_KEY:?Set the DOC.ai publishable key}
+      DOCINTEL_PUBLIC_ORIGIN: https://${DOC_AI_DOMAIN:?Set the public hostname}
+      DOCINTEL_COOKIE_SECURE: "true"
+      DOCINTEL_DATA_DIR: /data/cloud-cache
+      DOCINTEL_CHROMA_HOST: ""
+      DOCINTEL_OLLAMA_URL: http://ollama:11434
+      DOCINTEL_EMBEDDING_MODEL: nomic-embed-text
+      DOCINTEL_NAVIGATOR_BASE_URL: https://api.navigator.ai.ufl.edu/v1
+      DOCINTEL_NAVIGATOR_DEFAULT_MODEL: gpt-oss-20b
+      DOCINTEL_NAVIGATOR_KEY_FILE: /run/secrets/navigator_api_key
+      DOCINTEL_MAX_ACTIVE_LIBRARIES: "8"
+      OMP_NUM_THREADS: "2"
+      TOKENIZERS_PARALLELISM: "false"
+    secrets: [navigator_api_key]
+    volumes: ["library_cache:/data", "reranker_cache:/home/docintel/.cache"]
+    depends_on:
+      embeddings:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+    restart: unless-stopped
+  proxy:
+    image: caddy:2-alpine
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      DOC_AI_DOMAIN: ${DOC_AI_DOMAIN:?Set the public hostname}
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "tls_data:/data", "tls_config:/config"]
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+secrets:
+  navigator_api_key:
+    file: ${DOC_AI_NAVIGATOR_KEY_FILE:?Set the absolute key file path}
+volumes:
+  ollama_models:
+  library_cache:
+  reranker_cache:
+  tls_data:
+  tls_config:
