@@ -112,3 +112,35 @@
 .answer-inline-code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.92em;background:#eef3ee;border:1px solid #d9e4da;border-radius:4px;padding:1px 5px;color:#2b4f3f}
 [data-theme="dark"] .answer-body strong{color:#e7f2df}
 [data-theme="dark"] .answer-inline-code{background:#213324;border-color:#3a523c;color:#c9e4ba}
+
+/* Prevent collapsed rail text overflow on narrow viewports */
+@media(max-width:900px){
+  .brand>span:last-child,
+  .workspace-switch,
+  .nav-label,
+  .nav-item>.nav-key,
+  .nav-count,
+  .sidebar-note,
+  .sidebar-bottom{display:none}
+  .sidebar{overflow:hidden}
+  .nav-item{width:100%;height:44px;padding:0;justify-content:center}
+}
+
+/* Vertically center native select labels in toolbar and upload controls */
+.library-toolbar{align-items:center}
+.library-toolbar>select,
+.configuration select{
+  height:36px;
+  line-height:34px;
+  padding:0 28px 0 12px;
+  appearance:none;
+  -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235c6f60' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 10px center;
+  background-size:12px 12px;
+}
+[data-theme="dark"] .library-toolbar>select,
+[data-theme="dark"] .configuration select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23b1c2a5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
