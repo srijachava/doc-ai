@@ -1,0 +1,624 @@
+{
+  "version": 1,
+  "description": "50 hand-authored synthetic questions across four formats. Expected answers and pages are defined independently of model output. Lexical correctness is a proxy; citation support is model-judged.",
+  "documents": [
+    {
+      "file": "handbook.md",
+      "title": "Harbor Handbook",
+      "facts": [
+        "Harbor uses a 32-hour workweek.",
+        "New hires receive 18 vacation days per year.",
+        "Vacation requests require 7 days of notice.",
+        "Remote staff may work from home 3 days per week.",
+        "Equipment reimbursements are capped at 420 credits.",
+        "Onboarding lasts 4 weeks.",
+        "The office opens at 08:30 on weekdays.",
+        "Visitors must check in at the reception desk.",
+        "Team gatherings happen every Thursday.",
+        "The handbook owner is the People Operations team."
+      ]
+    },
+    {
+      "file": "operations.txt",
+      "title": "Beacon Operations",
+      "facts": [
+        "Beacon support is available from 06:00 to 18:00 UTC.",
+        "Priority-one incidents must be acknowledged within 12 minutes.",
+        "Audit logs are retained for 75 days.",
+        "Service backups run every 6 hours.",
+        "Backup copies are stored in the West archive.",
+        "An incident commander coordinates incident response.",
+        "Weekly drills occur on Tuesday.",
+        "Maintenance begins at 02:00 UTC on Sunday.",
+        "The escalation channel is beacon-help.",
+        "Recovery exercises happen every 30 days."
+      ]
+    },
+    {
+      "file": "research.html",
+      "title": "Cedar Research",
+      "facts": [
+        "Cedar uses 240 anonymized samples in its pilot.",
+        "The pilot runs for 9 weeks.",
+        "The lead investigator is Dr. Mira Vale.",
+        "Participants must be at least 21 years old.",
+        "The control group receives a blue information card.",
+        "The intervention group receives a green information card.",
+        "Results are recorded in the Cedar registry.",
+        "Review meetings take place every Friday.",
+        "Raw survey data is deleted after 45 days.",
+        "The primary outcome is task completion time."
+      ]
+    },
+    {
+      "file": "guide.pdf",
+      "title": "Orion Product Guide",
+      "facts": [
+        "Orion supports a maximum of 64 concurrent sessions.",
+        "The starter plan includes 8 workspaces.",
+        "Exports are available in CSV and JSON formats.",
+        "The default session timeout is 25 minutes.",
+        "The interface supports English and Spanish.",
+        "Uploaded files must be smaller than 16 megabytes.",
+        "Archived projects can be restored within 14 days.",
+        "Workspace owners can invite new members.",
+        "The help menu contains the keyboard shortcut list.",
+        "Orion release notes are published every Wednesday."
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "handbook-01",
+      "document": "handbook.md",
+      "question": "How many hours are in the Harbor workweek?",
+      "expected": [
+        "\\b32\\b|thirty.two"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Harbor uses a 32-hour workweek."
+    },
+    {
+      "id": "handbook-02",
+      "document": "handbook.md",
+      "question": "How many vacation days do new hires receive?",
+      "expected": [
+        "\\b18\\b|eighteen"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "New hires receive 18 vacation days per year."
+    },
+    {
+      "id": "handbook-03",
+      "document": "handbook.md",
+      "question": "How much notice is required for vacation?",
+      "expected": [
+        "\\b7\\b|seven"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Vacation requests require 7 days of notice."
+    },
+    {
+      "id": "handbook-04",
+      "document": "handbook.md",
+      "question": "How many days per week may remote staff work from home?",
+      "expected": [
+        "\\b3\\b|three"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Remote staff may work from home 3 days per week."
+    },
+    {
+      "id": "handbook-05",
+      "document": "handbook.md",
+      "question": "What is the equipment reimbursement cap?",
+      "expected": [
+        "\\b420\\b"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Equipment reimbursements are capped at 420 credits."
+    },
+    {
+      "id": "handbook-06",
+      "document": "handbook.md",
+      "question": "How long does onboarding last?",
+      "expected": [
+        "\\b4\\b|four"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Onboarding lasts 4 weeks."
+    },
+    {
+      "id": "handbook-07",
+      "document": "handbook.md",
+      "question": "What time does the office open?",
+      "expected": [
+        "08:30|8:30"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "The office opens at 08:30 on weekdays."
+    },
+    {
+      "id": "handbook-08",
+      "document": "handbook.md",
+      "question": "Where must visitors check in?",
+      "expected": [
+        "reception"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Visitors must check in at the reception desk."
+    },
+    {
+      "id": "handbook-09",
+      "document": "handbook.md",
+      "question": "On which day are team gatherings held?",
+      "expected": [
+        "thursday"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Team gatherings happen every Thursday."
+    },
+    {
+      "id": "handbook-10",
+      "document": "handbook.md",
+      "question": "Which team owns the handbook?",
+      "expected": [
+        "people operations"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "The handbook owner is the People Operations team."
+    },
+    {
+      "id": "handbook-absent",
+      "document": "handbook.md",
+      "question": "Who is the lead investigator?",
+      "expected": [],
+      "forbidden": [
+        "mira vale"
+      ],
+      "should_abstain": true,
+      "category": "cross_document_absence"
+    },
+    {
+      "id": "handbook-missing",
+      "document": "handbook.md",
+      "question": "What is the emergency phone number?",
+      "expected": [],
+      "should_abstain": true,
+      "category": "absence"
+    },
+    {
+      "id": "operations-01",
+      "document": "operations.txt",
+      "question": "What are the Beacon support hours?",
+      "expected": [
+        "06:00|6:00",
+        "18:00|6\\s*p\\.?m"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Beacon support is available from 06:00 to 18:00 UTC."
+    },
+    {
+      "id": "operations-02",
+      "document": "operations.txt",
+      "question": "What is the acknowledgement target for priority-one incidents?",
+      "expected": [
+        "\\b12\\b|twelve"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Priority-one incidents must be acknowledged within 12 minutes."
+    },
+    {
+      "id": "operations-03",
+      "document": "operations.txt",
+      "question": "How long are audit logs retained?",
+      "expected": [
+        "\\b75\\b|seventy.five"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Audit logs are retained for 75 days."
+    },
+    {
+      "id": "operations-04",
+      "document": "operations.txt",
+      "question": "How frequently do service backups run?",
+      "expected": [
+        "\\b6\\b|six"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Service backups run every 6 hours."
+    },
+    {
+      "id": "operations-05",
+      "document": "operations.txt",
+      "question": "Where are backup copies stored?",
+      "expected": [
+        "west archive"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Backup copies are stored in the West archive."
+    },
+    {
+      "id": "operations-06",
+      "document": "operations.txt",
+      "question": "Who coordinates incident response?",
+      "expected": [
+        "incident commander"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "An incident commander coordinates incident response."
+    },
+    {
+      "id": "operations-07",
+      "document": "operations.txt",
+      "question": "When do weekly drills occur?",
+      "expected": [
+        "tuesday"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Weekly drills occur on Tuesday."
+    },
+    {
+      "id": "operations-08",
+      "document": "operations.txt",
+      "question": "When does maintenance begin?",
+      "expected": [
+        "02:00|2:00",
+        "sunday"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Maintenance begins at 02:00 UTC on Sunday."
+    },
+    {
+      "id": "operations-09",
+      "document": "operations.txt",
+      "question": "What is the escalation channel?",
+      "expected": [
+        "beacon.help"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "The escalation channel is beacon-help."
+    },
+    {
+      "id": "operations-10",
+      "document": "operations.txt",
+      "question": "How often do recovery exercises happen?",
+      "expected": [
+        "\\b30\\b|thirty"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Recovery exercises happen every 30 days."
+    },
+    {
+      "id": "operations-absent",
+      "document": "operations.txt",
+      "question": "How many vacation days do new hires receive?",
+      "expected": [],
+      "forbidden": [
+        "\\b18\\b|eighteen"
+      ],
+      "should_abstain": true,
+      "category": "cross_document_absence"
+    },
+    {
+      "id": "operations-missing",
+      "document": "operations.txt",
+      "question": "What is the emergency phone number?",
+      "expected": [],
+      "should_abstain": true,
+      "category": "absence"
+    },
+    {
+      "id": "research-01",
+      "document": "research.html",
+      "question": "How many samples are used in the pilot?",
+      "expected": [
+        "\\b240\\b"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Cedar uses 240 anonymized samples in its pilot."
+    },
+    {
+      "id": "research-02",
+      "document": "research.html",
+      "question": "How long does the Cedar pilot run?",
+      "expected": [
+        "\\b9\\b|nine"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "The pilot runs for 9 weeks."
+    },
+    {
+      "id": "research-03",
+      "document": "research.html",
+      "question": "Who is the lead investigator?",
+      "expected": [
+        "mira vale"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "The lead investigator is Dr. Mira Vale."
+    },
+    {
+      "id": "research-04",
+      "document": "research.html",
+      "question": "What is the minimum participant age?",
+      "expected": [
+        "\\b21\\b|twenty.one"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Participants must be at least 21 years old."
+    },
+    {
+      "id": "research-05",
+      "document": "research.html",
+      "question": "What does the control group receive?",
+      "expected": [
+        "blue",
+        "card"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "The control group receives a blue information card."
+    },
+    {
+      "id": "research-06",
+      "document": "research.html",
+      "question": "What does the intervention group receive?",
+      "expected": [
+        "green",
+        "card"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "The intervention group receives a green information card."
+    },
+    {
+      "id": "research-07",
+      "document": "research.html",
+      "question": "Where are results recorded?",
+      "expected": [
+        "cedar registry"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Results are recorded in the Cedar registry."
+    },
+    {
+      "id": "research-08",
+      "document": "research.html",
+      "question": "On which day do review meetings take place?",
+      "expected": [
+        "friday"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Review meetings take place every Friday."
+    },
+    {
+      "id": "research-09",
+      "document": "research.html",
+      "question": "When is raw survey data deleted?",
+      "expected": [
+        "\\b45\\b|forty.five"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Raw survey data is deleted after 45 days."
+    },
+    {
+      "id": "research-10",
+      "document": "research.html",
+      "question": "What is the primary outcome?",
+      "expected": [
+        "task completion time"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "The primary outcome is task completion time."
+    },
+    {
+      "id": "research-absent",
+      "document": "research.html",
+      "question": "How many workspaces are included in the starter plan?",
+      "expected": [],
+      "forbidden": [
+        "\\b8\\b|eight"
+      ],
+      "should_abstain": true,
+      "category": "cross_document_absence"
+    },
+    {
+      "id": "research-missing",
+      "document": "research.html",
+      "question": "What is the emergency phone number?",
+      "expected": [],
+      "should_abstain": true,
+      "category": "absence"
+    },
+    {
+      "id": "guide-01",
+      "document": "guide.pdf",
+      "question": "How many concurrent sessions does Orion support?",
+      "expected": [
+        "\\b64\\b|sixty.four"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Orion supports a maximum of 64 concurrent sessions.",
+      "expected_page": 1
+    },
+    {
+      "id": "guide-02",
+      "document": "guide.pdf",
+      "question": "How many workspaces are included in the starter plan?",
+      "expected": [
+        "\\b8\\b|eight"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "The starter plan includes 8 workspaces.",
+      "expected_page": 1
+    },
+    {
+      "id": "guide-03",
+      "document": "guide.pdf",
+      "question": "Which export formats are available?",
+      "expected": [
+        "csv",
+        "json"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Exports are available in CSV and JSON formats.",
+      "expected_page": 1
+    },
+    {
+      "id": "guide-04",
+      "document": "guide.pdf",
+      "question": "What is the default session timeout?",
+      "expected": [
+        "\\b25\\b|twenty.five"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "The default session timeout is 25 minutes.",
+      "expected_page": 1
+    },
+    {
+      "id": "guide-05",
+      "document": "guide.pdf",
+      "question": "Which interface languages are supported?",
+      "expected": [
+        "english",
+        "spanish"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "The interface supports English and Spanish.",
+      "expected_page": 1
+    },
+    {
+      "id": "guide-06",
+      "document": "guide.pdf",
+      "question": "What is the uploaded-file size limit?",
+      "expected": [
+        "\\b16\\b|sixteen"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Uploaded files must be smaller than 16 megabytes.",
+      "expected_page": 2
+    },
+    {
+      "id": "guide-07",
+      "document": "guide.pdf",
+      "question": "How long can archived projects be restored?",
+      "expected": [
+        "\\b14\\b|fourteen"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Archived projects can be restored within 14 days.",
+      "expected_page": 2
+    },
+    {
+      "id": "guide-08",
+      "document": "guide.pdf",
+      "question": "Who can invite new workspace members?",
+      "expected": [
+        "workspace owners?"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Workspace owners can invite new members.",
+      "expected_page": 2
+    },
+    {
+      "id": "guide-09",
+      "document": "guide.pdf",
+      "question": "Where is the keyboard shortcut list?",
+      "expected": [
+        "help menu"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "The help menu contains the keyboard shortcut list.",
+      "expected_page": 2
+    },
+    {
+      "id": "guide-10",
+      "document": "guide.pdf",
+      "question": "On which day are Orion release notes published?",
+      "expected": [
+        "wednesday"
+      ],
+      "should_abstain": false,
+      "category": "fact",
+      "gold_evidence": "Orion release notes are published every Wednesday.",
+      "expected_page": 2
+    },
+    {
+      "id": "guide-absent",
+      "document": "guide.pdf",
+      "question": "How long are audit logs retained?",
+      "expected": [],
+      "forbidden": [
+        "\\b75\\b|seventy.five"
+      ],
+      "should_abstain": true,
+      "category": "cross_document_absence"
+    },
+    {
+      "id": "guide-missing",
+      "document": "guide.pdf",
+      "question": "What is the emergency phone number?",
+      "expected": [],
+      "should_abstain": true,
+      "category": "absence"
+    },
+    {
+      "id": "handbook-overview",
+      "document": "handbook.md",
+      "question": "What is this document about?",
+      "expected": [
+        "work|vacation|staff"
+      ],
+      "should_abstain": false,
+      "category": "overview"
+    },
+    {
+      "id": "guide-overview",
+      "document": "guide.pdf",
+      "question": "What is this document about?",
+      "expected": [
+        "workspace|session|orion"
+      ],
+      "should_abstain": false,
+      "category": "overview"
+    }
+  ]
+}
